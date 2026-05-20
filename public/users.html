@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Attendance System - Users</title>
+    <style>
+        /* CSS cho bảng người dùng */
+        .user-table {
+            width: 700px;
+            margin: 20px auto;
+            border: 2px solid #D18A3E;
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .user-table th, .user-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .user-table th {
+            background-color: #FDE8D0;
+            color: #D18A3E;
+        }
+
+        .user-table tbody tr:nth-child(even) {
+            background-color: #FFF5EA;
+        }
+
+        .user-table tbody tr:hover {
+            background-color: #F1C40F;
+        }
+    </style>
+</head>
+<body class="users-page">
+    <div class="title-container">
+        <h1 class="title">ATTENDANCE SYSTEM</h1>
+    </div>
+    <!-- Biểu tượng Logout -->
+    <div class="logout-container">
+        <img src="/icons/logout-icon.png" alt="Logout" id="logout-icon">
+    </div>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="/attend">Attend</a></li>
+            <li><a href="/users" class="active">Users</a></li>
+            <li><a href="/manage_users">Manage Users</a></li>
+            <li><a href="/user_log">Users Log</a></li>
+            <li><a href="/attendance_history">Attendance His</a></li>
+            <li><a href="/room">Room</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hộp thoại xác nhận Logout -->
+    <div class="logout-dialog" id="logout-dialog">
+        <div class="logout-dialog-content">
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-dialog-buttons">
+                <button id="logout-confirm" class="logout-ok">OK</button>
+                <button id="logout-cancel" class="logout-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <div class="users-container">
+  <table class="user-table">
+      <thead>
+          <tr>
+              <th>ID Card</th>
+              <th>Name</th>
+              <th>Birthday</th>
+              <th>Gender</th>
+              <th>ID Rooms</th>
+              <th>Time to enter</th>
+          </tr>
+      </thead>
+      <tbody id="userTableBody">
+          <!-- Dữ liệu người dùng sẽ được chèn ở đây thông qua JavaScript -->
+      </tbody>
+  </table>
+
+  <!-- Nút Export Excel nằm dưới bảng -->
+  <div class="export-container">
+    <button id="exportBtn">Export File</button>
+  </div>
+</div>
+
+    <script>
+        fetch('/get_users')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const tableBody = document.getElementById('userTableBody');
+                data.users.forEach(user => {
+                    const row = document.createElement('tr');
+                    // Format Birthday
+                    const birthday = new Date(user.birthday);
+                    const formattedBirthday = (birthday.getMonth() + 1) + '/' + birthday.getDate() + '/' + birthday.getFullYear();
+                    // Format registration_date sang yyyy-mm-dd
+                    let regDateStr = '';
+                    if (user.registration_date) {
+                        const regDate = new Date(user.registration_date);
+                        const yyyy = regDate.getFullYear();
+                        const mm = String(regDate.getMonth() + 1).padStart(2, '0');
+                        const dd = String(regDate.getDate()).padStart(2, '0');
+                        regDateStr = `${yyyy}-${mm}-${dd}`;
+                    }
+
+                    row.innerHTML = `
+                        <td>${user.id_card}</td>
+                        <td>${user.name}</td>
+                        <td>${formattedBirthday}</td>
+                        <td>${user.gender}</td>
+                        <td>${user.number_of_rooms}</td>
+                        <td>${regDateStr}</td>
+                    `;
+                    
+                    // Thêm sự kiện click để lưu id_card và chuyển hướng sang manage_users.html
+                    row.addEventListener('click', function() {
+                        localStorage.setItem('selectedUserId', user.id_card); // Lưu id_card vào localStorage
+                        window.location.href = '/manage_users'; // Chuyển hướng đến trang manage_users
+                    });
+    
+                    tableBody.appendChild(row);
+                });
+            } else {
+                console.error('Failed to load users');
+            }
+        })
+        .catch(error => console.error('Error fetching users:', error));
+
+        row.addEventListener('click', function() {
+    if (user.id_card) { // Kiểm tra id_card tồn tại
+        localStorage.setItem('selectedUserId', user.id_card);
+        window.location.href = '/manage_users';
+    } else {
+        alert('Invalid user ID');
+    }
+});
+
+    </script>
+    <script>
+  document.getElementById('exportBtn').addEventListener('click', function() {
+  var table = document.querySelector('.user-table');
+  var workbook = XLSX.utils.table_to_book(table, { sheet: "Users" });
+
+  var now = new Date();
+  var dd = String(now.getDate()).padStart(2, '0');
+  var mm = String(now.getMonth() + 1).padStart(2, '0');
+  var yyyy = now.getFullYear();
+
+  var hours = now.getHours();       // 0 - 23
+  var minutes = now.getMinutes();   // 0 - 59
+
+  // Tạo chuỗi time theo dạng "1h30" hoặc "17h" nếu phút = 0
+  var timeStr = minutes === 0 ? `${hours}h` : `${hours}h${minutes}`;
+
+  var filename = `Userlist_${timeStr}_${dd}-${mm}-${yyyy}.xlsx`;
+
+  // Xuất file
+  XLSX.writeFile(workbook, filename);
+});
+
+    </script>
+    <script>
+        // Lấy các phần tử
+const logoutIcon = document.getElementById("logout-icon");
+const logoutDialog = document.getElementById("logout-dialog");
+const logoutConfirm = document.getElementById("logout-confirm");
+const logoutCancel = document.getElementById("logout-cancel");
+
+// Hiển thị hộp thoại khi nhấn vào biểu tượng logout
+logoutIcon.addEventListener("click", () => {
+    logoutDialog.style.display = "flex"; // Hiển thị hộp thoại
+});
+
+// Xử lý khi nhấn nút "OK"
+logoutConfirm.addEventListener("click", () => {
+    window.location.href = "/index.html"; // Chuyển hướng về trang index
+});
+
+// Xử lý khi nhấn nút "Cancel"
+logoutCancel.addEventListener("click", () => {
+    logoutDialog.style.display = "none"; // Ẩn hộp thoại
+});
+
+    </script>
+</body>
+</html>

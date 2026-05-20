@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Attendance System - Attend</title>
+</head>
+<body class="attend-page">
+    <!-- Tiêu đề chính với khung bao quanh -->
+    <div class="title-container">
+        <h1 class="title">ATTENDANCE SYSTEM</h1>
+    </div>
+   
+    <!-- Thanh điều hướng bên dưới dòng tiêu đề -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="/attend" class="active">Attend</a></li>
+            <li><a href="/users">Users</a></li>
+            <li><a href="/manage_users">Manage Users</a></li>
+            <li><a href="/user_log">Users Log</a></li>
+            <li><a href="/attendance_history">Attendance His</a></li>
+            <li><a href="/room">Room</a></li>
+        </ul>
+    </nav>
+    <body class="attend-page">
+        <div class="logout-container">
+            <img src="/icons/logout-icon.png" alt="Logout" id="logout-icon">
+        </div>               
+    
+        <!-- Hộp thoại xác nhận Logout -->
+        <div class="logout-dialog" id="logout-dialog">
+            <div class="logout-dialog-content">
+                <p>Are you sure you want to log out?</p>
+                <div class="logout-dialog-buttons">
+                    <button id="logout-confirm" class="logout-ok">OK</button>
+                    <button id="logout-cancel" class="logout-cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </body>
+
+
+    <!-- Bố cục chính -->
+    <div class="attendance-container">
+        <!-- Khung UID bên trái -->
+        <div class="left-panel">
+            <h3>Attending</h3>
+            <div class="uid-box">
+                <p>UID</p>
+            </div>
+             <!-- Dòng chữ hiển thị trạng thái -->
+    <p id="status-message" style="color: red; font-weight: bold; text-align: center;"></p>
+            <!-- Nút "Add user" nhỏ bên dưới khung UID -->
+            <button id="add-user-button" class="add-user-button not-registered" onclick="redirectToApplyPage()">Add User</button>
+        </div>
+        <!-- Khung thông tin bên phải với nền trắng -->
+        <div class="in4-panel">
+            <form>
+                <label>Name</label>
+                <input type="text" placeholder="Name" disabled>
+               
+                <label>Birthday</label>
+                <input type="text" placeholder="Birthday" disabled>
+               
+                <label>Gender</label>
+                <input type="text" placeholder="Male / Female" disabled>
+               
+                <label>Time to enter</label>
+                <input type="text" id="time-to-enter" placeholder="-- -- -- -- -- ----" disabled>
+               
+                <label>ID Card</label>
+                <input type="text" placeholder="ID card" disabled>
+               
+                <label>ID rooms</label>
+                <input type="text" placeholder="ID rooms" disabled>
+               
+                <label>Phone number</label>
+                <input type="text" placeholder="Phone number" disabled>
+
+                <label>Status</label>
+                <input type="text" id="status" placeholder="......." disabled>
+               
+<button type="button" class="ok-button not-registered" onclick="redirectToManagePage()">OK</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const BASE_URL = 'http://192.168.1.13:8080'; // Địa chỉ IP và cổng mới của server
+        function validateForm() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+       
+            if (email === "" || password === "") {
+                alert("Please enter both email and password.");
+                return false;
+            }
+       
+            // Giả lập xác thực, kiểm tra đăng nhập thành công
+            if (email === "user@example.com" && password === "password123") {
+                return true; // Chuyển đến attend.html
+            } else {
+                alert("Invalid email or password. Please try again.");
+                return false;
+            }
+        }
+
+        // Hàm chuyển hướng đến trang apply_card
+        function redirectToApplyPage() {
+            window.location.href = `${BASE_URL}/apply_card`;
+        }
+        // Lấy phần tử khung UID
+        const uidBox = document.querySelector('.uid-box p');
+        // Hàm cập nhật UID từ server
+        function fetchAndUpdateUID() {
+            fetch(`${BASE_URL}/get_latest_uid`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        uidBox.textContent = data.uid; // Cập nhật UID
+                    } else {
+                        uidBox.textContent = "Not registered yet";
+                    }
+                })
+                .catch(err => console.error('Error fetching UID:', err));
+        }
+
+        // Lặp lại mỗi 500ms để đảm bảo làm mới nhanh
+        setInterval(fetchAndUpdateUID, 500);
+        // Tự động lấy UID từ server
+        function fetchUID() {
+            fetch(`${BASE_URL}/get_latest_uid`)
+                .then(response => response.json())
+                .then(data => {
+                    // Nếu server trả về "No UID yet!" hoặc không có UID, hiển thị trạng thái ban đầu
+                    if (!data.uid || data.uid === "No UID yet!") {
+                        uidBox.textContent = "UID";
+                    } else {
+                        uidBox.textContent = data.uid; // Cập nhật UID nếu có
+                    }
+                })
+                .catch(err => console.error('Error fetching UID:', err));
+        }
+        // Hàm định dạng ngày sinh
+function formatDateToMMDDYYYY(dateString) {
+    const date = new Date(dateString);
+    if (isNaN(date)) return "Invalid date"; // Xử lý nếu ngày không hợp lệ
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Tháng (bắt đầu từ 0)
+    const day = String(date.getDate()).padStart(2, '0'); // Ngày
+    const year = date.getFullYear(); // Năm
+    return `${month}/${day}/${year}`;
+}
+
+       // Hàm cập nhật UID và thông tin người dùng
+       async function fetchUIDAndUpdate() {
+    try {
+        const response = await fetch(`${BASE_URL}/get_latest_uid`);
+        const data = await response.json();
+        const formInputs = document.querySelectorAll('.in4-panel form input');
+        const uidBox = document.querySelector('.uid-box p');
+        const statusMessage = document.getElementById('status-message'); // Phần tử hiển thị trạng thái
+        if (data.success && data.uid) {
+            uidBox.textContent = data.uid; // Hiển thị UID
+            // Gửi UID để kiểm tra trong cơ sở dữ liệu
+            const userResponse = await fetch(`${BASE_URL}/check_uid/${data.uid}`);
+            const userData = await userResponse.json();
+            if (userData.success) {
+                // Nếu UID đã đăng ký
+                statusMessage.textContent = "UID already exists";
+                statusMessage.style.color = "green"; // Đổi màu chữ sang xanh
+                formInputs[0].value = userData.user.name || "N/A";
+                formInputs[1].value = userData.user.birthday ? formatDateToMMDDYYYY(userData.user.birthday) : "N/A"; // Định dạng ngày sinh
+                formInputs[2].value = userData.user.gender || "N/A";
+                formInputs[4].value = userData.user.id_card || "N/A";
+                formInputs[5].value = userData.user.number_of_rooms || "N/A";
+                formInputs[6].value = userData.user.phone_number || "N/A";
+                // Cập nhật trạng thái nút (UID đã đăng ký)
+                updateButtonStates(true);
+            } else {
+                // Nếu UID chưa đăng ký
+                statusMessage.textContent = "UID does not exist";
+                statusMessage.style.color = "red"; // Đổi màu chữ sang đỏ
+                formInputs.forEach(input => input.value = ""); // Xóa sạch thông tin
+                // Cập nhật trạng thái nút (UID chưa đăng ký)
+                updateButtonStates(false);
+            }
+        } else {
+            uidBox.textContent = "No UID yet!";
+            statusMessage.textContent = ""; // Xóa trạng thái
+            formInputs.forEach(input => input.value = ""); // Xóa sạch thông tin
+            // Đặt trạng thái nút mặc định
+            updateButtonStates(false);
+        }
+    } catch (err) {
+        console.error('Lỗi khi cập nhật UID và thông tin người dùng:', err);
+    }
+}
+
+
+// Cập nhật UID mỗi giây
+setInterval(fetchUIDAndUpdate, 1000);
+
+function redirectToApplyPage() {
+    const uidBox = document.querySelector('.uid-box p').textContent;
+    if (uidBox && uidBox !== "UID" && uidBox !== "No UID yet!") {
+        // Chuyển hướng kèm theo UID
+        window.location.href = `${BASE_URL}/apply_card?uid=${uidBox}`;
+    } else {
+        alert("No valid UID to register!");
+    }
+}
+    </script>
+    <script>
+        // Hàm chuyển hướng đến trang Manage Users với UID hiện tại
+        function redirectToManagePage() {
+    const uidBox = document.querySelector('.uid-box p').textContent;
+    if (uidBox && uidBox !== "UID" && uidBox !== "No UID yet!") {
+        localStorage.setItem('selectedUID', uidBox); // Lưu UID vào localStorage
+        window.location.href = '/manage_users'; // Chuyển hướng đến trang Manage Users
+    } else {
+        alert("No valid UID selected!");
+    }
+}
+    </script>
+
+    <script>
+       function updateButtonStates(isRegistered) {
+    const okButton = document.querySelector('button[type="button"][onclick="redirectToManagePage()"]');
+    const addUserButton = document.querySelector('#add-user-button');
+    if (isRegistered) {
+        // Khi thẻ đã được đăng ký
+        okButton.classList.add("registered");
+        okButton.classList.remove("not-registered");
+        okButton.disabled = false;
+        addUserButton.classList.add("registered");
+        addUserButton.classList.remove("not-registered");
+        addUserButton.disabled = true;
+    } else {
+        // Khi thẻ chưa được đăng ký
+        okButton.classList.add("not-registered");
+        okButton.classList.remove("registered");
+        okButton.disabled = true;
+        addUserButton.classList.add("not-registered");
+        addUserButton.classList.remove("registered");
+        addUserButton.disabled = false;
+    }
+}
+    </script>
+    <script>
+       document.querySelector('button.ok-button').addEventListener('click', function() {
+    const idCard = document.querySelector('.right-panel form input[placeholder="ID card"]').value;
+    if (idCard && idCard !== "N/A") {
+        localStorage.setItem('selectedUserId', idCard); // Lưu ID card vào localStorage
+        window.location.href = '/manage_users'; // Chuyển hướng đến trang Manage Users
+    } else {
+        alert('Invalid ID card. Please scan a valid card.');
+    }
+});
+    </script>
+
+    <script>
+    let lastUID = null; // Biến lưu UID đã xử lý gần nhất
+
+async function handleAttendance() {
+    const uidBox = document.querySelector('.uid-box p').textContent;
+    const statusField = document.getElementById('status'); // Tham chiếu đến khung Status
+    const timeToEnterField = document.getElementById('time-to-enter'); // Tham chiếu đến khung Time to enter
+
+    // Chỉ xử lý nếu có UID hợp lệ và UID mới
+    if (!uidBox || uidBox === "UID" || uidBox === "No UID yet!" || uidBox === lastUID) {
+        return; // Không làm gì nếu không có UID mới
+    }
+
+    lastUID = uidBox; // Cập nhật UID mới
+
+    try {
+        // Gửi yêu cầu đến API để xử lý trạng thái In/Out
+        const response = await fetch(`${BASE_URL}/attend`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ uid: uidBox }),
+        });
+
+        const data = await response.json();
+
+        // Cập nhật khung Status và Time to enter dựa trên phản hồi từ server
+        if (data.success) {
+            // Hiển thị trạng thái In/Out
+            statusField.value = data.status === 'in' ? 'In' : 'Out';
+            statusField.style.color = data.status === 'in' ? 'green' : 'red'; // Đặt màu
+            statusField.style.fontWeight = 'bold'; // Đặt chữ in đậm
+
+            // Định dạng thời gian từ cơ sở dữ liệu
+            const timestamp = new Date(data.time);
+            const formattedTime = `${timestamp.getHours().toString().padStart(2, '0')}:${timestamp.getMinutes().toString().padStart(2, '0')}:${timestamp.getSeconds().toString().padStart(2, '0')} - ${timestamp.getMonth() + 1}/${timestamp.getDate()}/${timestamp.getFullYear()}`;
+            timeToEnterField.value = formattedTime; // Hiển thị thời gian vào khung Time to enter
+        } else {
+            console.warn('No valid data returned from server.');
+        }
+    } catch (err) {
+        console.error('Error during attendance process:', err);
+    }
+}
+
+// Thêm sự kiện thay đổi UID
+document.querySelector('.uid-box').addEventListener('change', handleAttendance);
+
+window.onload = () => {
+    const statusField = document.getElementById('status');
+    statusField.value = ""; // Xóa trạng thái khi tải lại trang
+};
+
+// Gọi hàm handleAttendance mỗi giây
+setInterval(() => {
+    handleAttendance();
+}, 1000);
+
+    </script>
+    <script>
+      // Hàm reset UID khi reload trang
+function resetUIDOnReload() {
+    fetch(`${BASE_URL}/reset_uid`, {
+        method: 'POST',
+    })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                console.log(data.message); // Ghi log thông báo UID đã được reset
+            }
+        })
+        .catch(err => console.error('Error resetting UID:', err));
+}
+// Gọi hàm reset UID khi trang được tải lại
+window.onload = () => {
+    const uidBox = document.querySelector('.uid-box p');
+    uidBox.textContent = "UID"; // Đặt lại nội dung khung UID
+    resetUIDOnReload(); // Reset UID trên backend
+    lastUID = null; // Reset UID đã lưu ở frontend
+};
+    </script>
+<script>
+ // Lấy các phần tử
+const logoutIcon = document.getElementById("logout-icon");
+const logoutDialog = document.getElementById("logout-dialog");
+const logoutConfirm = document.getElementById("logout-confirm");
+const logoutCancel = document.getElementById("logout-cancel");
+
+// Hiển thị hộp thoại xác nhận logout
+logoutIcon.addEventListener("click", () => {
+    logoutDialog.style.display = "flex"; // Hiển thị hộp thoại
+});
+
+// Xử lý khi nhấn "OK"
+logoutConfirm.addEventListener("click", () => {
+    window.location.href = "/index.html"; // Chuyển hướng về trang index
+});
+
+// Xử lý khi nhấn "Cancel"
+logoutCancel.addEventListener("click", () => {
+    logoutDialog.style.display = "none"; // Ẩn hộp thoại
+});
+</script>
+</body>
+</html>

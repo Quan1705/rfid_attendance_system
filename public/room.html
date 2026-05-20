@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Attendance System - Room</title>
+</head>
+<body class="room-page">
+    <div class="title-container">
+        <h1 class="title">ATTENDANCE SYSTEM</h1>
+    </div>
+    <!-- Biểu tượng Logout -->
+    <div class="logout-container">
+        <img src="/icons/logout-icon.png" alt="Logout" id="logout-icon">
+    </div>
+
+    <!-- Hộp thoại xác nhận Logout -->
+    <div class="logout-dialog" id="logout-dialog">
+        <div class="logout-dialog-content">
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-dialog-buttons">
+                <button id="logout-confirm" class="logout-ok">OK</button>
+                <button id="logout-cancel" class="logout-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="/attend">Attend</a></li>
+            <li><a href="/users">Users</a></li>
+            <li><a href="/manage_users">Manage Users</a></li>
+            <li><a href="/user_log">Users Log</a></li>
+            <li><a href="/attendance_history">Attendance History</a></li>
+            <li><a href="/room" class="active">Room</a></li>
+        </ul>
+    </nav>
+
+    <!-- Bố cục chính của trang Room -->
+    <div class="room-container">
+        <!-- Bảng ID Room và Headcount bên trái -->
+        <div class="left-panel">
+            <h3 id="room-id-title">Room list</h3>
+            <table class="room-table">
+                <thead>
+                    <tr>
+                        <th>ID Room</th>
+                        <th>Headcount</th>
+                    </tr>
+                </thead>
+                <tbody id="roomTableBody">
+                    <!-- Dữ liệu phòng sẽ được chèn vào đây bằng JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bảng thông tin người dùng bên phải -->
+        <div class="right-panel">
+            <div class="room-details">
+                <h3 id="room-id-title"> Room information</h3>
+                <table class="member-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>ID Card</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTableBody">
+                        <!-- Dữ liệu thành viên sẽ được chèn vào đây bằng JavaScript -->
+                    </tbody>
+                </table>
+                <textarea placeholder="Note"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hàm lấy danh sách các phòng và hiển thị trên Room list
+        function loadRoomList() {
+            fetch('/get_rooms')
+                .then(response => response.json())
+                .then(data => {
+                    const roomTableBody = document.getElementById('roomTableBody');
+                    roomTableBody.innerHTML = '';
+                    
+                    data.rooms.forEach(room => {
+                        const row = document.createElement('tr');
+                        
+                        // Sự kiện khi nhấp vào hàng sẽ gọi loadRoomInfo với room_id của phòng
+                        row.addEventListener('click', () => loadRoomInfo(room.room_id));
+                        
+                        row.innerHTML = `
+                            <td>${room.room_id}</td>
+                            <td>${room.headcount}</td>
+                        `;
+                        
+                        roomTableBody.appendChild(row);
+                    });
+                })
+                .catch(error => console.error('Error loading room list:', error));
+        }
+        
+        // Hàm lấy thông tin chi tiết của một phòng và cập nhật Room information
+        function loadRoomInfo(room_id) {
+            fetch(`/get_room_info/${room_id}`)
+                .then(response => response.json())
+                .then(data => {
+                    const memberTableBody = document.getElementById('memberTableBody');
+                    memberTableBody.innerHTML = ''; // Xóa nội dung bảng trước khi thêm mới
+
+                    data.members.forEach(member => {
+                        const row = document.createElement('tr');
+                        
+                        // Thêm cột Name và cột ID Card vào hàng
+                        row.innerHTML = `
+                            <td>${member.name}</td>
+                            <td>${member.id_card}</td>
+                        `;
+                        
+                        // Thêm sự kiện click vào hàng để chọn thành viên
+                        row.addEventListener('click', () => {
+                            localStorage.setItem('selectedUserId', member.id_card); // Lưu ID card vào localStorage
+                            window.location.href = '/manage_users'; // Chuyển hướng đến trang manage_users
+                        });
+
+                        memberTableBody.appendChild(row); // Thêm hàng vào bảng
+                    });
+                })
+                .catch(error => console.error('Error loading room info:', error));
+        }
+
+        // Gọi hàm loadRoomList khi tải trang
+        window.onload = loadRoomList;
+    </script>
+    <script>
+        // Lấy các phần tử
+const logoutIcon = document.getElementById("logout-icon");
+const logoutDialog = document.getElementById("logout-dialog");
+const logoutConfirm = document.getElementById("logout-confirm");
+const logoutCancel = document.getElementById("logout-cancel");
+
+// Hiển thị hộp thoại khi nhấn vào biểu tượng logout
+logoutIcon.addEventListener("click", () => {
+    logoutDialog.style.display = "flex"; // Hiển thị hộp thoại
+});
+
+// Xử lý khi nhấn nút "OK"
+logoutConfirm.addEventListener("click", () => {
+    window.location.href = "/index.html"; // Chuyển hướng về trang index
+});
+
+// Xử lý khi nhấn nút "Cancel"
+logoutCancel.addEventListener("click", () => {
+    logoutDialog.style.display = "none"; // Ẩn hộp thoại
+});
+
+    </script>
+</body>
+</html>

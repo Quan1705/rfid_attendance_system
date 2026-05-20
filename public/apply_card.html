@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/popup.css">
+    <title>Attendance System - Apply for Card</title>
+</head>
+<body class="apply-page">
+    <div class="title-container">
+        <h1 class="title">ATTENDANCE SYSTEM</h1>
+    </div>
+    
+    <nav class="navbar">
+        <ul>
+            <li><a href="/attend">Attend</a></li>
+            <li><a href="/users">Users</a></li>
+            <li><a href="/manage_users" class="active">Manage Users</a></li>
+            <li><a href="/user_log">Users Log</a></li>
+            <li><a href="/attendance_history">Attendance History</a></li>
+            <li><a href="/room">Room</a></li>
+        </ul>
+    </nav>
+
+    <div class="apply-container">
+        <div class="form-panel">
+            <h3>Applying for Card</h3>
+            <form onsubmit="return validateForm(event)">
+                <div class="form-group">
+                    <label for="udi">UID</label>
+                    <input type="text" id="udi" name="udi" required title="UID must be a string containing numbers, letters, dots, or commas.">
+                </div>                                
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="birthday">Birthday</label>
+                    <input type="date" id="birthday" name="birthday" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="gender-options">
+                        <input type="radio" id="male" name="gender" value="male" required>
+                        <label for="male">Male</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registration_date">Card Registration Date</label>
+                    <input type="date" id="registration_date" name="registration_date" required>
+                </div>                             
+                <div class="form-group">
+                    <label for="id_card">ID Card</label>
+                    <input type="text" id="id_card" name="id_card" pattern="\d{4}" title="ID Card must be exactly 4 digits" required>
+                </div>
+                <div class="form-group">
+                    <label for="number_of_rooms">Number of Rooms</label>
+                    <input type="text" id="number_of_rooms" name="number_of_rooms" pattern="\d{3}" title="Number of Rooms must be exactly 3 digits" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone_number">Phone Number</label>
+                    <input type="tel" id="phone_number" name="phone_number" pattern="\d{10}" title="Phone Number must be exactly 10 digits" required>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="cancel-button" onclick="redirectToAttendPage()">Cancel</button>
+                    <button type="submit" class="save-button">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Box Thông báo Thành công -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('successModal')">&times;</span>
+            <p>User added successfully!</p>
+            <button class="modal-ok-btn" onclick="closeModal('successModal')">OK</button>
+        </div>
+    </div>
+
+  <!-- Box Thông báo Thất bại -->
+<div id="failureModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('failureModal')">&times;</span>
+        <p>User added failed!</p>
+        <p id="error-details"></p> <!-- Thêm đoạn này để hiển thị chi tiết lỗi -->
+        <p id="age-error"></p> <!-- Thêm phần này để hiển thị lỗi độ tuổi -->
+        <button class="modal-ok-btn" onclick="closeModal('failureModal')">OK</button>
+    </div>
+</div>
+
+<script>// Hàm chuyển hướng về trang attend
+    function redirectToAttendPage() {
+        window.location.href = '/attend'; // URL của trang attend
+    }
+    </script>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function validateForm(event) {
+            event.preventDefault();
+            const form = event.target;
+            
+            if (form.checkValidity()) {
+                saveUserData();  // Nếu form hợp lệ, gửi yêu cầu và lưu dữ liệu
+            } else {
+                openModal('failureModal');
+            }
+        }
+
+        function saveUserData() {
+            const formData = {
+        uid: document.getElementById('udi').value,
+        name: document.getElementById('name').value,
+        birthday: document.getElementById('birthday').value,
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        id_card: document.getElementById('id_card').value,
+        number_of_rooms: document.getElementById('number_of_rooms').value,
+        phone_number: document.getElementById('phone_number').value,
+        registration_date: document.getElementById('registration_date').value  // Đảm bảo có trường này
+    };
+
+    // Kiểm tra độ tuổi
+    const birthday = new Date(formData.birthday);
+    const today = new Date();
+    const age = today.getFullYear() - birthday.getFullYear();
+    const month = today.getMonth() - birthday.getMonth();
+    const day = today.getDate() - birthday.getDate();
+
+    // Nếu người dùng dưới 18 tuổi, hiển thị thông báo và dừng lại
+    if (age < 18 || (age === 18 && (month < 0 || (month === 0 && day < 0)))) {
+        document.getElementById('error-details').innerText = "User is under 18 years old";
+        openModal('failureModal');
+        return;
+    }
+
+     // Gửi yêu cầu POST đến backend để lưu dữ liệu người dùng
+     fetch('/save_user', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            openModal('successModal');
+            clearForm();
+        } else {
+            document.getElementById('error-details').innerText = data.message;
+            openModal('failureModal');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('error-details').innerText = "Unknown error occurred";
+        openModal('failureModal');
+    });
+}
+        function clearForm() {
+            document.getElementById('udi').value = '';
+            document.getElementById('name').value = '';
+            document.getElementById('birthday').value = '';
+            document.querySelector('input[name="gender"]:checked').checked = false;
+            document.getElementById('id_card').value = '';
+            document.getElementById('number_of_rooms').value = '';
+            document.getElementById('phone_number').value = '';
+        }
+
+        // Lấy UID từ URL và hiển thị trong khung UID
+function populateUID() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const uid = urlParams.get('uid');
+
+    if (uid) {
+        const uidInput = document.getElementById('udi');
+        uidInput.value = uid;
+        uidInput.disabled = true; // Khóa ô UID, không cho phép chỉnh sửa
+    } else {
+        alert("No UID provided!");
+    }
+}
+
+// Gọi hàm khi trang được load
+window.onload = populateUID;
+
+    </script>
+</body>
+</html>

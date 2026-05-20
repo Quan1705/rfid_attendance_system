@@ -1,0 +1,2189 @@
+/* Đặt ảnh nền cho toàn bộ trang */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('../images/background.jpg'); /* Đường dẫn tương đối từ css/style.css đến images/background.jpg */
+    background-size: cover; /* Ảnh nền phủ kín màn hình */
+    background-position: center; /* Căn giữa ảnh nền */
+    background-repeat: no-repeat; /* Không lặp lại ảnh */
+    position: relative; /* Thiết lập để chứa lớp overlay */
+    min-height: 100vh; /* Đảm bảo body chiếm toàn bộ chiều cao */
+}
+
+/* Khung bao quanh tiêu đề chính */
+.title-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    border: 2px solid #D18A3E; /* Màu viền của khung bao quanh tiêu đề */
+    margin: 20px auto;
+    width: 400px; /* Độ rộng của khung tiêu đề */
+    border-radius: 20px; /* Bo góc cho khung tiêu đề */
+    background-color: #F9F5F0; /* Màu nền của khung tiêu đề */
+}
+
+.main-title {
+    font-size: 24px;
+    color: #D18A3E; /* Màu chữ của tiêu đề */
+    margin: 0;
+}
+
+/* Khung đăng nhập chính */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    border: 2px solid #D18A3E;
+    border-radius: 20px;
+    background-color: #F9F5F0;
+}
+
+.login-container h2 {
+    color: #D18A3E;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.login-container label {
+    margin-top: 10px;
+    color: #D18A3E;
+}
+
+.login-container input {
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #D18A3E;
+    border-radius: 10px;
+}
+
+.login-container button {
+    padding: 10px;
+    margin-top: 20px;
+    background-color: #D18A3E;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.extra-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.extra-links a {
+    color: #D18A3E;
+    text-decoration: none;
+    margin: 5px 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.extra-links a:hover {
+    text-decoration: underline;
+}
+
+/* Thanh điều hướng */
+.main-nav {
+    background-color: #F9F5F0; /* Màu nền của thanh điều hướng */
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.main-nav ul {
+    list-style-type: none; /* Xóa dấu đầu dòng của danh sách */
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px; /* Khoảng cách giữa các mục điều hướng */
+}
+
+.main-nav ul li {
+    display: inline; /* Hiển thị các mục điều hướng theo hàng ngang */
+}
+
+
+.main-nav ul li a {
+    text-decoration: none; /* Xóa gạch chân của liên kết */
+    color: #D18A3E; /* Màu chữ của các mục điều hướng */
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 2px solid #D18A3E; /* Màu viền cho các mục điều hướng */
+    border-radius: 20px; /* Bo góc cho các mục điều hướng */
+    transition: 0.3s; /* Hiệu ứng chuyển màu khi hover */
+}
+
+.main-nav ul li a:hover {
+    background-color: #FDE8D0; /* Màu nền khi hover */
+}
+
+.logout-icon a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.logout-icon img {
+    width: 30px;
+    height: 30px;
+}
+/* CSS cho hộp thoại thông báo chung */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    background-color: #00000080;
+    
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 300px;
+    text-align: center;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #ff5252;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-ok-btn {
+    background-color: #4caf50;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-ok-btn:hover {
+    background-color: #45a049;
+}
+
+/* CSS cho hộp thoại thông báo thành công */
+#successModal .modal-content {
+    border: 2px solid #4caf50;
+}
+
+#successModal p {
+    color: #4caf50;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* CSS cho hộp thoại thông báo thất bại */
+#failureModal .modal-content {
+    border: 2px solid #f44336;
+}
+
+#failureModal p {
+    color: #f44336;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.close-btn:hover {
+    color: #e60000;
+}
+
+/* -----------------------------CSS cho toàn bộ trang Create Account -----------------------------*/
+.create-account-page {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('../images/background.jpg'); /* Đảm bảo đường dẫn ảnh đúng */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Trung tâm nội dung trong trang */
+.center-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 450px;
+    padding: 20px;
+    border-radius: 20px;
+    background-color: rgba(249, 245, 240, 0.9); /* Màu nền trong suốt nhẹ */
+}
+
+/* Khung bao quanh tiêu đề */
+.title-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.main-title {
+    font-size: 28px;
+    color: #D18A3E; /* Màu chữ của tiêu đề */
+    margin: 0;
+}
+
+/* -----------------------------------Khung đăng ký tài khoản ----------------------------------*/
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    border: 2px solid #D18A3E;
+    border-radius: 20px;
+    background-color: #F9F5F0;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.form-container label {
+    margin-top: 10px;
+    color: #D18A3E;
+    font-size: 14px;
+}
+
+.form-container input {
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #D18A3E;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+/* Đường viền trang trí */
+.separator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #D18A3E;
+}
+
+.diamond {
+    color: #D18A3E;
+    margin: 0 10px;
+    font-size: 16px;
+}
+
+/* CSS cho nút Submit và nút Login */
+.form-container button,
+.form-container .button-link {
+    padding: 10px;
+    margin-top: 5px;
+    background-color: #D18A3E;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 16px;
+    display: inline-block;
+    max-width: 100%; /* Đặt chiều rộng tối đa theo container */
+    text-align: center;
+    text-decoration: none;
+    margin-bottom: 5px;
+}
+
+.button-link {
+    background-color: transparent;
+    color: #D18A3E;
+    border: 2px solid #D18A3E;
+}
+
+.form-container button:hover,
+.form-container .button-link:hover {
+    background-color: #FDE8D0; /* Màu nền khi hover */
+    color: #D18A3E;
+}
+/* -------------------------------------------------CSS cho toàn bộ trang Reset Password------------------------------ */
+.reset-password-page {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('../images/background.jpg'); /* Đảm bảo đường dẫn ảnh đúng */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Trung tâm nội dung trong trang */
+.center-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 450px;
+    padding: 20px;
+    border-radius: 20px;
+    background-color: rgba(249, 245, 240, 0.9); /* Màu nền trong suốt nhẹ */
+}
+
+/* Khung bao quanh tiêu đề */
+.title-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.main-title {
+    font-size: 28px;
+    color: #D18A3E; /* Màu chữ của tiêu đề */
+    margin: 0;
+}
+
+/* Khung reset password */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    border: 2px solid #D18A3E;
+    border-radius: 20px;
+    background-color: #F9F5F0;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.form-container input {
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #D18A3E;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+/* Đường viền trang trí */
+.separator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #D18A3E;
+}
+
+.diamond {
+    color: #D18A3E;
+    margin: 0 10px;
+    font-size: 16px;
+}
+
+/* Container cho các nút */
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.get-otp-btn, .ok-btn {
+    padding: 10px;
+    margin-top: 20px;
+    background-color: #D18A3E;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 16px;
+    display: inline-block;
+    width: 48%; /* Đảm bảo nút "Get OTP Code" và "OK" có cùng chiều rộng */
+}
+
+.get-otp-btn:hover, .ok-btn:hover {
+    background-color: #FDE8D0; /* Màu nền khi hover */
+    color: #D18A3E;
+}
+
+/* Nút Login */
+.button-link {
+    background-color: transparent;
+    color: #D18A3E;
+    border: 2px solid #D18A3E;
+    text-decoration: none;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+.button-link:hover {
+    background-color: #FDE8D0; /* Màu nền khi hover */
+    color: #D18A3E;
+}
+
+
+/* ------------------------------------------------------------CSS cho trang Attend -----------------------------------------*/
+body {
+    font-family: Arial, sans-serif; /* Font chữ cho toàn bộ trang */
+    margin: 0;
+    padding: 0;
+    background-color: #F9F5F0; /* Màu nền tổng thể của trang */
+}
+
+/* Khung bao quanh tiêu đề chính */
+.title-container {
+    display: flex;
+    justify-content: center; /* Căn giữa tiêu đề */
+    padding: 10px;
+    border: 2px solid #D18A3E; /* Màu viền của khung bao quanh tiêu đề */
+    margin: 20px auto;
+    width: 400px; /* Độ rộng của khung tiêu đề */
+    border-radius: 20px; /* Bo góc cho khung tiêu đề */
+    background-color: #F9F5F0; /* Màu nền của khung tiêu đề */
+}
+
+.title-container .title {
+    font-size: 24px; /* Kích thước chữ tiêu đề */
+    color: #D18A3E; /* Màu chữ của tiêu đề */
+    margin: 0;
+}
+
+/* Thanh điều hướng */
+.navbar {
+    background-color: #F9F5F0; /* Màu nền của thanh điều hướng */
+    padding: 10px;
+    display: flex;
+    justify-content: center; /* Căn giữa các mục trong thanh điều hướng */
+    margin-bottom: 20px;
+}
+
+.navbar ul {
+    list-style-type: none; /* Xóa dấu đầu dòng của danh sách */
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px; /* Khoảng cách giữa các mục điều hướng */
+}
+
+.navbar ul li {
+    display: inline; /* Hiển thị các mục điều hướng theo hàng ngang */
+}
+
+.navbar ul li a {
+    text-decoration: none; /* Xóa gạch chân của liên kết */
+    color: #D18A3E; /* Màu chữ của các mục điều hướng */
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 2px solid #D18A3E; /* Màu viền cho các mục điều hướng */
+    border-radius: 20px; /* Bo góc cho các mục điều hướng */
+    transition: 0.3s; /* Hiệu ứng chuyển màu khi hover */
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    background-color: #FDE8D0; /* Màu nền khi hover hoặc khi mục đang được chọn */
+}
+
+/* Bố cục chính */
+.attendance-container {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    width: 1100px;
+    border: 2px solid #333; /* Màu viền bao quanh toàn bộ khung */
+    border-radius: 10px; /* Bo góc cho khung chính */
+    overflow: hidden;
+    background-color: #FFFFFF; /* Nền trắng cho toàn bộ khung chính */
+}
+
+/* Khung attending */
+.attending-panel {
+    width: 25%; /* Chiếm 25% chiều rộng của khung chính */
+    text-align: center;
+    padding: 20px;
+    border-right: 2px solid #333; /* Viền bên phải ngăn cách với khung bên phải */
+    background-color: #ffffff; /* Nền của khung bên trái */
+}
+
+.attending-panel h3 {
+    font-size: 18px; /* Kích thước chữ của tiêu đề nhỏ trong khung bên trái */
+    color: #D18A3E; /* Màu chữ của tiêu đề nhỏ */
+    margin: 0 0 10px;
+}
+
+/* Khung UID */
+.uid-box {
+    margin-top: 20px;
+    border: 2px solid #333; /* Viền của khung UID */
+    border-radius: 10px; /* Bo góc cho khung UID */
+    padding: 20px;
+    font-size: 20px; /* Kích thước chữ bên trong khung UID */
+    color: #D18A3E; /* Màu chữ bên trong khung UID */
+    font-weight: bold;
+    width: 80%; /* Chiều rộng của khung UID */
+    margin: 20px auto;
+    text-align: center;
+    background-color: #FFFFFF; /* Nền bên trong của khung UID, bạn có thể đổi mã màu này */
+}
+.attending-panel {
+    display: flex;
+    flex-direction: column; /* Đảm bảo các thành phần sắp xếp theo chiều dọc */
+    align-items: center; /* Căn giữa các thành phần trong khung UID */
+    padding: 20px; /* Khoảng cách bên trong khung */
+    border: 1px solid #d08f5e; /* Viền của khung UID */
+    border-radius: 8px; /* Bo tròn góc khung UID */
+    background-color: #ffffff; /* Màu nền trắng để khác biệt với phần khác */
+}
+
+
+/* Khung information */
+.in4-panel {
+    width: 75%; /* Chiếm 75% chiều rộng của khung chính */
+    padding: 20px;
+    background-color: #FFFFFF; /* Nền trắng cho khung thông tin bên phải */
+}
+
+.in4-panel form {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Chia lưới, nhãn ở cột 1 và input ở cột 2 */
+    gap: 10px 15px; /* Khoảng cách giữa các nhãn và input */
+}
+
+.in4-panel form label {
+    font-weight: bold;
+    color: #D18A3E; /* Màu chữ của nhãn */
+    align-self: center;
+}
+
+.in4-panel form input[type="text"] {
+    padding: 10px;
+    border: 2px solid #333; /* Viền cho các input */
+    border-radius: 10px; /* Bo góc cho các input */
+    font-size: 16px;
+}
+
+.in4-panel form button {
+    grid-column: span 2; /* Chiếm cả hai cột của lưới */
+    padding: 10px;
+    border: 2px solid #333; /* Viền cho nút OK */
+    border-radius: 10px; /* Bo góc cho nút OK */
+    font-size: 16px;
+    color: #D18A3E; /* Màu chữ của nút OK */
+    background-color: transparent;
+    cursor: not-allowed; /* Nút không khả dụng */
+    text-align: center;
+}
+/* nút add */
+#add-user-button {
+    margin-left: 134px;
+    margin-top: 10px; /* Khoảng cách phía trên nút */
+    padding: 5px 15px; /* Kích thước padding nhỏ để nút không quá to */
+    font-size: 14px; /* Kích thước chữ phù hợp */
+    width: auto; /* Độ rộng tự động, không chiếm toàn bộ không gian */
+    background-color: #ffa443; /* Màu nền cho nút */
+    color: white; /* Màu chữ */
+    border: none; /* Bỏ viền */
+    border-radius: 4px; /* Bo tròn góc */
+    cursor: pointer; /* Con trỏ chuột thay đổi khi di chuột vào nút */
+}
+
+#add-user-button:hover {
+    background-color: #b06c4a; /* Màu khi hover để tạo cảm giác tương tác */
+}
+/* ---------------------------------------Trang apply user-------------------------------------------*/
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f4f1;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.title-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.navbar {
+    background-color: #e28552;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar li {
+    margin: 0 15px;
+}
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+.navbar a.active {
+    background-color: #ffffff;
+    color: #e28552;
+}
+
+.apply-container {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.inforandstudent-panel {
+    width: 30%;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.inforandstudent-panel h3 {
+    color: #e28552;
+    margin-bottom: 20px;
+}
+
+.uid-box {
+    border: 2px solid #e28552;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#add-user-button {
+    background-color: #e28552;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-panel {
+    width: 65%;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h3 {
+    text-align: center;
+    color: #e28552;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+label {
+    flex: 1;
+    color: #e28552;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="date"], input[type="number"], input[type="tel"] {
+    flex: 2;
+    padding: 8px;
+    border: 2px solid #e28552;
+    border-radius: 5px;
+}
+
+.gender-options {
+    display: flex;
+    align-items: center;
+}
+
+.gender-options label {
+    margin-right: 10px;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cancel-button, .save-button {
+    padding: 10px 20px;
+    border: 2px solid #e28552;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-button {
+    background-color: #ffffff;
+    color: #e28552;
+}
+
+.save-button {
+    background-color: #e28552;
+    color: #ffffff;
+}
+/* CSS cho box thông báo */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 300px;
+    text-align: center;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #ff5252;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-ok-btn {
+    background-color: #4caf50;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-ok-btn:hover {
+    background-color: #45a049;
+}
+
+/*------------------------------------- CSS cho trang Users----------------------------------------- */
+body {
+    font-family: Arial, sans-serif; /* Font chữ cho toàn bộ trang */
+    margin: 0;
+    padding: 0;
+    background-color: #F9F5F0; /* Màu nền tổng thể của trang */
+}
+
+/* Khung bao quanh tiêu đề chính */
+.title-container {
+    display: flex;
+    justify-content: center; /* Căn giữa tiêu đề */
+    padding: 10px;
+    border: 2px solid #D18A3E; /* Màu viền của khung bao quanh tiêu đề */
+    margin: 20px auto;
+    width: 400px; /* Độ rộng của khung tiêu đề */
+    border-radius: 20px; /* Bo góc cho khung tiêu đề */
+    background-color: #F9F5F0; /* Màu nền của khung tiêu đề */
+}
+
+.title-container .title {
+    font-size: 24px; /* Kích thước chữ tiêu đề */
+    color: #D18A3E; /* Màu chữ của tiêu đề */
+    margin: 0;
+}
+
+/* Thanh điều hướng */
+.navbar {
+    background-color: #F9F5F0; /* Màu nền của thanh điều hướng */
+    padding: 10px;
+    display: flex;
+    justify-content: center; /* Căn giữa các mục trong thanh điều hướng */
+    margin-bottom: 20px;
+}
+
+.navbar ul {
+    list-style-type: none; /* Xóa dấu đầu dòng của danh sách */
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px; /* Khoảng cách giữa các mục điều hướng */
+}
+
+.navbar ul li {
+    display: inline; /* Hiển thị các mục điều hướng theo hàng ngang */
+}
+
+.navbar ul li a {
+    text-decoration: none; /* Xóa gạch chân của liên kết */
+    color: #D18A3E; /* Màu chữ của các mục điều hướng */
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 2px solid #D18A3E; /* Màu viền cho các mục điều hướng */
+    border-radius: 20px; /* Bo góc cho các mục điều hướng */
+    transition: 0.3s; /* Hiệu ứng chuyển màu khi hover */
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    background-color: #FDE8D0; /* Màu nền khi hover hoặc khi mục đang được chọn */
+}
+
+.users-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0 auto;
+}
+
+.user-table {
+    width: 700px; /* Đặt kích thước cụ thể cho bảng */
+    background-color: #fff; /* Thêm nền trắng */
+    border: 1px solid #333; /* Thêm viền cho bảng */
+    border-radius: 10px; /* Bo góc cho bảng */
+    overflow: hidden; /* Ẩn các phần viền bị tràn */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Thêm hiệu ứng đổ bóng */
+}
+
+.user-table th, .user-table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.user-table th {
+    background-color: #FDE8D0;
+    color: #D18A3E;
+    font-weight: bold;
+}
+
+.user-table tr:nth-child(even) {
+    background-color: #FFF5EA; /* Màu nền cho các dòng chẵn */
+}
+
+.user-table tr:hover {
+    background-color: #F1C40F; /* Màu nền khi hover qua các dòng */
+}
+
+
+
+/* Khung bao quanh tiêu đề chính */
+.title-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    border: 2px solid #D18A3E;
+    margin: 20px auto;
+    width: 400px;
+    border-radius: 20px;
+    background-color: #F9F5F0;
+}
+
+.title-container .title {
+    font-size: 24px;
+    color: #D18A3E;
+    margin: 0;
+}
+
+/* Thanh điều hướng */
+.navbar {
+    background-color: #F9F5F0;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.navbar ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.navbar ul li {
+    display: inline;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #D18A3E;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 2px solid #D18A3E;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    background-color: #FDE8D0;
+}
+
+/* Bảng hiển thị người dùng */
+.users-table {
+    display: flex;
+    flex-direction: column; /* Bổ sung dòng này để xếp con theo chiều dọc */
+    justify-content: center;
+    margin: 0 auto;
+    width: 700px;
+    height: 700px;
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.users-table table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    overflow-y: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+.users-table th, .users-table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #DDD;
+}
+
+.users-table th {
+    background-color: #FDE8D0;
+    color: #D18A3E;
+    font-weight: bold;
+}
+
+.users-table tr:nth-child(even) {
+    background-color: #FFF5EA;
+}
+
+.users-table tr:hover {
+    background-color: #F1C40F;
+}
+
+/* Điều chỉnh tổng thể để bảng gọn gàng hơn */
+.users-table td {
+    font-size: 14px;
+}
+
+.users-table th {
+    font-size: 16px;
+}
+.export-container {
+  text-align: center;
+  margin-top: 8px;
+}
+
+#exportBtn {
+    background-color: #28A745; /* Màu xanh lá */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 5px;      /* Giảm padding ngang xuống 5px */
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 100px;       /* Giới hạn chiều rộng tối thiểu */
+    width: auto;           /* Tự co theo nội dung */
+    white-space: nowrap;   /* Không xuống dòng */
+    margin-left: -100px; /* Dịch sang trái 100px */
+}
+
+#exportBtn:hover {
+    background-color: #218838; /* Màu xanh lá đậm hơn khi rê chuột */
+}
+/* -------------------------CSS cho trang Manage Users ------------------------------------*/
+body {
+    font-family: Arial, sans-serif; /* Font chữ cho toàn bộ trang */
+    margin: 0;
+    padding: 0;
+    background-color: #F9F5F0; /* Màu nền tổng thể của trang */
+}
+
+/* Khung bao quanh tiêu đề chính */
+.title-container {
+    display: flex;
+    justify-content: center; /* Căn giữa tiêu đề */
+    padding: 10px;
+    border: 2px solid #D18A3E; /* Màu viền của khung bao quanh tiêu đề */
+    margin: 20px auto;
+    width: 400px; /* Độ rộng của khung tiêu đề */
+    border-radius: 20px; /* Bo góc cho khung tiêu đề */
+    background-color: #F9F5F0; /* Màu nền của khung tiêu đề */
+}
+
+.title-container .title {
+    font-size: 24px; /* Kích thước chữ tiêu đề */
+    color: #D18A3E; /* Màu chữ của tiêu đề */
+    margin: 0;
+}
+
+/* Thanh điều hướng */
+.navbar {
+    background-color: #F9F5F0; /* Màu nền của thanh điều hướng */
+    padding: 10px;
+    display: flex;
+    justify-content: center; /* Căn giữa các mục trong thanh điều hướng */
+    margin-bottom: 20px;
+}
+
+.navbar ul {
+    list-style-type: none; /* Xóa dấu đầu dòng của danh sách */
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px; /* Khoảng cách giữa các mục điều hướng */
+}
+
+.navbar ul li {
+    display: inline; /* Hiển thị các mục điều hướng theo hàng ngang */
+}
+
+.navbar ul li a {
+    text-decoration: none; /* Xóa gạch chân của liên kết */
+    color: #D18A3E; /* Màu chữ của các mục điều hướng */
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 2px solid #D18A3E; /* Màu viền cho các mục điều hướng */
+    border-radius: 20px; /* Bo góc cho các mục điều hướng */
+    transition: 0.3s; /* Hiệu ứng chuyển màu khi hover */
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    background-color: #FDE8D0; /* Màu nền khi hover hoặc khi mục đang được chọn */
+}
+
+/* Bố cục chính của trang Manage Users */
+.manage-users-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+
+/* CSS cho form trong Manage Users */
+.user-form {
+    width: 45%;
+    background-color: #FFF;
+    padding: 20px;
+    border: 2px solid #000000; /* Viền cho form */
+    border-radius: 10px; /* Bo góc cho form */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.user-form h2 {
+    color: #D18A3E;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center; /* Căn giữa các phần tử theo chiều dọc */
+    margin-bottom: 15px; /* Khoảng cách giữa các trường nhập liệu */
+    justify-content: flex-start; /* Các phần tử trong form sẽ được căn từ trái qua phải */
+}
+
+.form-row label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-right: 10px; /* Khoảng cách giữa label và input */
+    width: 150px; /* Cố định chiều rộng của label để cân bằng với input */
+}
+
+.form-row input[type="text"],
+.form-row input[type="date"],
+.form-row input[type="number"] {
+    width: 200px; /* Giới hạn chiều rộng của input */
+    padding: 8px;
+    margin-bottom: 10px; /* Khoảng cách giữa các input */
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.gender-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.gender-group label {
+    margin: 0 10px;
+    font-weight: bold;
+    color: #FF8C00;
+}
+
+
+.gender-group input[type="radio"] {
+    margin-right: 5px;
+}
+
+button {
+    background-color: #D18A3E;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #F1C40F;
+}
+
+/* Bảng danh sách người dùng */
+.user-table-container {
+    width: 45%;
+    background-color: #FFF;
+    padding: 20px;
+    border: 2px solid #000000; /* Viền cho bảng danh sách người dùng */
+    border-radius: 10px; /* Bo góc cho bảng */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.user-table-container h2 {
+    color: #D18A3E;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table th, .user-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.user-table th {
+    background-color: #D18A3E;
+    color: #ffffff;
+}
+
+.user-table tr:nth-child(even) {
+    background-color: #FFF5EA;
+}
+
+.user-table tr:hover {
+    background-color: #F1C40F;
+}
+
+.users-log-page {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F9F5F0;
+}
+
+/* Tiêu đề chính */
+.title-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.title {
+    font-size: 24px; 
+    color: #D18A3E;
+}
+
+/* Thanh điều hướng */
+.navbar {
+    background-color: #F9F5F0;
+    padding: 5px 0;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.navbar ul {
+    list-style-type: none;
+    display: flex;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar ul li {
+    display: inline;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #D18A3E;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 2px solid #D18A3E;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.navbar ul li a.active {
+    background-color: #FDE8D0; /* Chỉ sáng màu cho nút Users Log */
+}
+
+
+/* ---------------------------------------------------User log ------------------------------------------*/
+.users-log-container {
+    display: flex;
+    justify-content: space-between; /* Căn đều các phần tử con */
+    gap: 30px;  /* Khoảng cách giữa các phần tử */
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 5px;
+    margin: 5px auto;
+    width: 80%; /* Chiều rộng tương đối để căn giữa */
+    background-color: white;
+}
+
+/* Phần bên trái chứa Infor Box và Student List */
+.inforandstudent-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 5px; /* Khoảng cách giữa các phần tử */
+    width: 35%;  /* Chiếm 48% chiều rộng */
+    margin-right: 20px; /* Khoảng cách giữa phần trái và phần phải */
+}
+
+/* Điều chỉnh cho Information Box */
+.infor-box {
+    background-color: #F9F5F0; /* Nền cam nhạt */
+    border-radius: 10px;
+    padding: 20px;
+    border: 2px solid #D18A3E;
+    margin-bottom: 5px;
+    width: 85%;
+    max-width: 600px;
+    max-height: 210px;
+}
+
+/* Tiêu đề cho Info Box */
+.infor-box h3 {
+    text-align: center;
+    color: #D18A3E;
+    margin-top: 0;
+    margin-bottom: 15px;
+    background-color: #F9F5F0;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 0;
+}
+
+/* Cải tiến cho các hàng thông tin */
+.infor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.infor-row label {
+    flex: 1;
+    font-weight: bold;
+    color: #D18A3E;
+    margin-right: 10px;
+    text-align: right;
+}
+
+.infor-row input {
+    flex: 2;
+    padding: 8px;
+    border: 1px solid #D18A3E;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    font-size: 14px;
+}
+
+/* Nút chi tiết */
+#detail-btn {
+    display: block;
+    margin: 10px auto;
+    padding: 8px 15px;
+    background-color: #D18A3E;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#detail-btn:hover {
+    background-color: #C7782F;
+}
+
+/* Student List Styling */
+.student-list {
+    width: 85%;
+    max-width: 600px;  /* Giới hạn chiều rộng */
+    height: 50%;
+    max-height: 200px;
+    padding: 20px;
+    background-color: #F9F5F0;
+    border: 2px solid #D18A3E;
+    border-radius: 10px;
+    overflow-y: auto;
+}
+
+/* Tiêu đề cho Student List */
+.student-list h3 {
+    text-align: center;
+    color: #D18A3E;
+    margin-top: 0;
+    margin-bottom: 15px;
+    background-color: #F9F5F0;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 0;
+}
+
+/* Danh sách học sinh */
+.student-list ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.student-list ul li {
+    padding: 8px 12px;
+    border: 1px solid #D18A3E;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    text-align: center;
+    font-size: 14px;
+}
+
+.student-list ul li:hover {
+    background-color: #F1C40F;
+}
+
+/* Phần bên phải chứa Attendance History */
+.attendancehis-panel {
+    width: 65%; /* Chiếm 65% chiều rộng phần bên phải */
+    margin: 0 auto; /* Căn giữa bảng */
+}
+
+/* Điều chỉnh bảng Attendance History */
+.attendance_log-table {
+    width: 100%; /* Chiếm 100% chiều rộng của container */
+    border-collapse: collapse;
+    margin-top: 20px; /* Khoảng cách giữa bảng và các phần tử khác */
+}
+
+.attendance_log-table th, .attendance_log-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #d1d1d1;
+}
+
+.attendance_log-table th {
+    background-color: #D18A3E;
+    color: white;
+}
+
+.attendance_log-table tbody tr:nth-child(odd) {
+    background-color: #FDE8D0;
+}
+
+.attendance_log-table tbody tr:hover {
+    background-color: #F1C40F;
+}
+/* Thiết kế bảng */
+.attendance_log-table {
+    width: 100%;
+    border-collapse: collapse;
+    max-width: 1500px; /* Giới hạn chiều rộng tối đa của bảng */
+    background-color: #fff; /* Nền trắng */
+    border: 1px solid #ddd; /* Viền bảng */
+    border-radius: 10px; /* Bo góc bảng */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ */
+    overflow: hidden; /* Giữ các góc tròn gọn gàng */
+    margin: 10px 0;
+}
+
+.attendance_log-table thead {
+    background-color: #FF8C00; /* Màu nền tiêu đề */
+    color: #fff; /* Màu chữ */
+    font-weight: bold;
+}
+
+.attendance_log-table th, .attendance_log-table td {
+    padding: 10px; /* Khoảng cách nội dung */
+    text-align: center; /* Căn giữa */
+    font-size: 14px; /* Kích thước chữ */
+    border-bottom: 1px solid #ddd; /* Đường viền giữa các hàng */
+    white-space: nowrap; /* Ngăn xuống dòng */
+}
+
+/* Responsive adjustments for small screens */
+@media screen and (max-width: 600px) {
+    .users-log-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .infor-box, .student-list, .attendancehis-panel-panel {
+        width: 90%;
+        margin: 10px 0;
+    }
+
+    .attendance_log-table th, .attendance_log-table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+
+
+/* --------------------------Style chung cho trang Room------------------------- */
+body.room-page {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/*Bố cụ trang RoomRoom*/
+/* Bố cục của hai bảng */
+.room-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+}
+
+/* Bảng Room list */
+.left-panel, .right-panel {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 45%;
+}
+
+.room-table, .member-list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.room-table th, .room-table td, .member-list-table th, .member-list-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.room-table th, .member-list-table th {
+    background-color: #FF8C00;
+    color: white;
+}
+
+.room-table tr:hover, .member-list-table tr:hover {
+    background-color: #f1f1f1;
+}
+/* CSS cho bảng với các dòng có màu nền xen kẽ */
+.room-table tbody tr:nth-child(even) {
+    background-color: #FFF5EA; /* Nền cam rất nhạt cho dòng chẵn */
+}
+
+
+/* Thêm hiệu ứng hover để dòng nổi bật khi di chuột */
+.room-table tbody tr:hover {
+    background-color: #F1C40F; /* Màu cam nhạt hơn khi rê chuột qua */
+    cursor: pointer;
+}
+
+
+/* CSS cho bảng Room Information */
+.room-details {
+    border: 2px solid #D18A3E; /* Màu viền cam nhạt */
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #ffffff; /* Nền trắng cho bảng */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ */
+}
+
+.room-details h3 {
+    text-align: center;
+    color: #FF8C00; /* Màu cam đậm cho tiêu đề */
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    
+}
+
+/* Bảng hiển thị thông tin thành viên */
+.member-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.member-table th, .member-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.member-table th {
+    background-color: #FF8C00; /* Nền cam nhạt cho tiêu đề cột */
+    color: #ffffff; /* Màu chữ cam đậm */
+    font-weight: bold;
+}
+
+.member-table tr:nth-child(even) {
+    background-color: #FFF5EA; /* Nền cam rất nhạt cho dòng chẵn */
+}
+
+.member-table tr:hover {
+    background-color: #F1C40F; /* Nền cam sáng khi rê chuột qua */
+    cursor: pointer;
+}
+
+/* Căn chỉnh lại textarea cho phần ghi chú */
+.room-details textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    resize: vertical;
+    margin-top: 15px;
+    box-sizing: border-box; /* Đảm bảo textarea không tràn ra ngoài */
+    background-color: #FFF5EA;
+}
+/* CSS tổng quan cho form */
+.update-form {
+    max-width: 400px; /* Thu nhỏ bảng */
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    border: 2px solid #FF8C00; /* Thêm viền màu cam */
+    border-radius: 10px; /* Bo góc cho bảng */
+    background-color: #FFF;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Hiệu ứng đổ bóng */
+}
+
+/* Tiêu đề thông tin */
+.update-form h3 {
+    color: #FF8C00;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* CSS cho nhãn */
+.update-form label {
+    color: #FF8C00;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* CSS cho input */
+.update-form input[type="text"],
+.update-form input[type="date"],
+.update-form input[type="number"],
+.update-form input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #FF8C00;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* CSS cho nút radio */
+.gender-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.gender-group label {
+    margin: 0 10px;
+    font-weight: bold;
+    color: #FF8C00;
+}
+
+.gender-group input[type="radio"] {
+    margin-right: 5px;
+}
+
+/* Căn nút Confirm và Cancel ngang bằng nhau */
+.button-group {
+    display: flex;
+    justify-content: space-between; /* Căn đều hai nút */
+    margin-top: 15px;
+}
+
+.confirm-btn,
+.cancel-btn {
+    width: 48%; /* Đặt hai nút ngang bằng nhau */
+    padding: 10px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.confirm-btn {
+    background-color: #4CAF50;
+    color: #fff;
+}
+
+.cancel-btn {
+    background-color: #FF5252;
+    color: #fff;
+}
+/* Cấu trúc dòng nhập liệu */
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-row label {
+    color: #FF8C00;
+    font-weight: bold;
+    width: 30%; /* Đặt độ rộng của nhãn */
+    margin-right: 10px; /* Khoảng cách giữa nhãn và ô nhập */
+}
+
+.form-row input[type="text"],
+.form-row input[type="date"],
+.form-row input[type="number"],
+.form-row input[type="tel"] {
+    width: 70%; /* Đặt độ rộng của ô nhập */
+    padding: 10px;
+    border: 1px solid #FF8C00;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.readonly-field {
+    display: inline-block;
+    padding: 10px;
+    border: 1px solid #FF8C00;
+    color: #000000;
+    width: 61.2%;
+    font-size: 16px;
+    border-radius: 5px;
+}
+.alert-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    border: 1px solid #333;
+    background-color: #fff;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+}
+
+.alert-box p {
+    margin: 0 0 15px;
+    font-size: 16px;
+}
+
+.alert-box button {
+    padding: 5px 10px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* Modal xác nhận xóa */
+#confirmDeleteModal .modal-content {
+    background-color: #fefefe;
+    border: 2px solid #ddd;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#confirmDeleteModal .confirm-btn {
+    background-color: #4CAF50; /* Màu xanh lá */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#confirmDeleteModal .confirm-btn:hover {
+    background-color: #45a049; /* Màu xanh đậm hơn khi hover */
+}
+
+#confirmDeleteModal .cancel-btn {
+    background-color: #FF5252; /* Màu đỏ */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#confirmDeleteModal .cancel-btn:hover {
+    background-color: #e60000; /* Màu đỏ đậm hơn khi hover */
+}
+
+/* Nút "OK" - Trạng thái đã đăng ký */
+button.ok-button.registered {
+    background-color: #FF8C00; /* Nền màu cam */
+    color: black; /* Chữ màu đen */
+    cursor: pointer;
+    border: none;
+    opacity: 1; /* Không mờ */
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+/* Nút "OK" - Trạng thái chưa đăng ký */
+button.ok-button.not-registered {
+    background-color: gray; /* Nền màu xám */
+    color: black; /* Chữ màu đen */
+    cursor: not-allowed;
+    border: none;
+    opacity: 0.6; /* Mờ */
+}
+
+/* Nút "Add User" - Trạng thái chưa đăng ký */
+button.add-user-button.not-registered {
+    background-color: #FF8C00; /* Nền màu cam */
+    color: black; /* Chữ màu đen */
+    cursor: pointer;
+    border: none;
+    opacity: 1; /* Không mờ */
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+/* Nút "Add User" - Trạng thái đã đăng ký */
+button.add-user-button.registered {
+    background-color: gray; /* Nền màu xám */
+    color: black; /* Chữ màu đen */
+    cursor: not-allowed;
+    border: none;
+    opacity: 0.6; /* Mờ */
+}
+
+/*---------------------------------------Giao diện trang Attendance-history----------------------------*/
+/* Style chung cho trang Attendance His */
+body.attendance-history-page {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* Tiêu đề và thanh điều hướng */
+.title-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.title {
+    font-size: 24px;
+    color: #FF8C00; /* Màu cam */
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.navbar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.navbar ul li {
+    display: inline;
+    margin: 0 10px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    padding: 10px 15px;
+    border: 1px solid #FF8C00;
+    border-radius: 5px;
+    color: #FF8C00;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar ul li a:hover {
+    background-color: #FF8C00;
+    color: white;
+}
+
+.navbar ul li a.active {
+    background-color: #FF8C00;
+    color: white;
+}
+
+/* Container chính */
+.attendance-history-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0 auto;
+    overflow-x: auto; /* Cho phép cuộn ngang */
+    overflow-y: hidden; /* Không cuộn dọc */
+    background-color: #f9f9f9; /* Màu nền cho container */
+    border-radius: 10px; /* Bo góc container */
+}
+
+/* Ẩn thanh cuộn trên Chrome và các trình duyệt WebKit */
+.attendance-history-container::-webkit-scrollbar {
+    display: none; /* Không hiển thị thanh cuộn */
+}
+
+/* Điều chỉnh bảng Attendance History */
+.attendance-table {
+    width: 100%; /* Chiếm 100% chiều rộng của container */
+    border-collapse: collapse;
+    margin-top: 20px; /* Khoảng cách giữa bảng và các phần tử khác */
+}
+
+.attendance-table th, .attendance-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #d1d1d1;
+}
+
+.attendance-table th {
+    background-color: #D18A3E;
+    color: white;
+}
+
+.attendance-table tbody tr:nth-child(odd) {
+    background-color: #F9F5F0;
+}
+
+.attendance-table tbody tr:hover {
+    background-color: #FDE8D0;
+}
+/* Thiết kế bảng */
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    max-width: 1500px; /* Giới hạn chiều rộng tối đa của bảng */
+    background-color: #fff; /* Nền trắng */
+    border: 1px solid #ddd; /* Viền bảng */
+    border-radius: 10px; /* Bo góc bảng */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ */
+    overflow: hidden; /* Giữ các góc tròn gọn gàng */
+    margin: 10px 0;
+}
+
+.attendance-table thead {
+    background-color: #FF8C00; /* Màu nền tiêu đề */
+    color: #fff; /* Màu chữ */
+    font-weight: bold;
+}
+
+.attendance-table th, .attendance-table td {
+    padding: 10px; /* Khoảng cách nội dung */
+    text-align: center; /* Căn giữa */
+    font-size: 14px; /* Kích thước chữ */
+    border-bottom: 1px solid #ddd; /* Đường viền giữa các hàng */
+    white-space: nowrap; /* Ngăn xuống dòng */
+}
+
+/* Đảm bảo cột tiêu đề và dữ liệu có cùng chiều rộng */
+.attendance-table th:nth-child(1),
+.attendance-table td:nth-child(1) {
+    width: 15%; /* Cột Name */
+}
+
+.attendance-table th:nth-child(2),
+.attendance-table td:nth-child(2) {
+    width: 20%; /* Cột UID */
+}
+
+.attendance-table th:nth-child(3),
+.attendance-table td:nth-child(3) {
+    width: 15%; /* Cột ID Card */
+}
+
+.attendance-table th:nth-child(4),
+.attendance-table td:nth-child(4) {
+    width: 15%; /* Cột Days */
+}
+
+.attendance-table th:nth-child(5),
+.attendance-table td:nth-child(5) {
+    width: 15%; /* Cột Time */
+}
+
+.attendance-table th:nth-child(6),
+.attendance-table td:nth-child(6) {
+    width: 10%; /* Cột Status */
+}
+
+.attendance-table th:nth-child(7),
+.attendance-table td:nth-child(7) {
+    width: 10%; /* Cột Count */
+}
+
+/* Màu nền xen kẽ */
+.attendance-table tbody tr:nth-child(even) {
+    background-color: #ffffff; /* Dòng chẵn: màu trắng */
+}
+
+.attendance-table tbody tr:nth-child(odd) {
+    background-color: #FDE8D0; /* Dòng lẻ: màu cam nhạt */
+}
+
+/* Hiệu ứng hover */
+.attendance-table tbody tr:hover {
+    background-color: #F1C40F; /* Màu nền khi hover */
+}
+
+/* Loại bỏ viền cuối cùng của cột cuối */
+.attendance-table th:last-child,
+.attendance-table td:last-child {
+    border-right: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .attendance-table th,
+    .attendance-table td {
+        font-size: 12px; /* Giảm kích thước chữ */
+        padding: 8px; /* Giảm khoảng cách */
+    }
+
+    .attendance-history-container {
+        overflow-x: scroll; /* Thanh cuộn ngang trên màn hình nhỏ */
+    }
+}
+
+
+/* Khung panel */
+.right-panel {
+    min-height: 250px; /* Đảm bảo khung panel đủ lớn khi chưa có dữ liệu */
+    border: 1px solid #ccc; /* Khung bao quanh bảng */
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu button {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+}
+
+.dropdown-menu button:hover {
+    background-color: #f1f1f1;
+}
+/* Nút Export file */
+#export-btn {
+    background-color: #28A745; /* Màu xanh lá */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 5px;      /* Giảm padding ngang xuống 5px */
+    margin: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 100px;       /* Giới hạn chiều rộng tối thiểu */
+    width: auto;           /* Tự co theo nội dung */
+    white-space: nowrap;   /* Không xuống dòng */
+}
+#export-btn:hover {
+    background-color: #218838; /* Màu xanh lá đậm hơn khi rê chuột */
+}
+
+
+/* ----------------------------------------Nút logout------------------------------------ */
+
+
+/* Container biểu tượng logout */
+.logout-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.logout-container img {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.logout-container img:hover {
+    transform: scale(1.2);
+}
+
+/* Hộp thoại xác nhận Logout */
+.logout-dialog {
+    display: none; /* Ẩn mặc định */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Màu nền trong suốt */
+    z-index: 100; /* Hiển thị trên cùng */
+    justify-content: center;
+    align-items: center;
+}
+
+.logout-dialog-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    border: 2px solid purple; /* Viền màu tím */
+}
+
+/* Container cho các nút */
+.logout-dialog-buttons {
+    display: flex;
+    justify-content: space-between; /* Đặt hai nút về hai bên */
+    align-items: center;
+    margin-top: 20px;
+    gap: 20px; /* Khoảng cách giữa hai nút */
+}
+
+/* Nút chung */
+.logout-dialog-buttons button {
+    flex: 1; /* Cả hai nút có cùng kích thước */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Nút OK */
+.logout-ok {
+    background-color: #00f700; /* Màu xanh nhạt */
+}
+
+.logout-ok:hover {
+    background-color: #00db00; /* Xanh đậm */
+}
+
+/* Nút Cancel */
+.logout-cancel {
+    background-color: #ff3a58; /* Màu đỏ nhạt */
+}
+
+.logout-cancel:hover {
+    background-color: #fe002f; /* Đỏ đậm */
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Manage Users - Attendance System</title>
+</head>
+<body class="manage-users-page">
+    <!-- Tiêu đề chính với khung bao quanh -->
+    <div class="title-container">
+        <h1 class="title">ATTENDANCE SYSTEM</h1>
+    </div>
+    <!-- Biểu tượng Logout -->
+    <div class="logout-container">
+        <img src="/icons/logout-icon.png" alt="Logout" id="logout-icon">
+    </div>
+    <!-- Hộp thoại xác nhận Logout -->
+    <div class="logout-dialog" id="logout-dialog">
+        <div class="logout-dialog-content">
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-dialog-buttons">
+                <button id="logout-confirm" class="logout-ok">OK</button>
+                <button id="logout-cancel" class="logout-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <!-- Thanh điều hướng -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="/attend">Attend</a></li>
+            <li><a href="/users">Users</a></li>
+            <li><a href="/manage_users" class="active">Manage Users</a></li>
+            <li><a href="/user_log">Users Log</a></li>
+            <li><a href="/attendance_history">Attendance His</a></li>
+            <li><a href="/room">Room</a></li>
+        </ul>
+    </nav>
+
+    <!-- Nội dung chính của trang Manage Users -->
+    <div class="manage-users-container">
+        <!-- Bảng thông tin người dùng trong Manage Users -->
+        <div class="user-form">
+            <h2>Information</h2>
+            <form>
+                <div class="form-row">
+                    <label for="username">Name:</label>
+                    <input type="text" id="username" readonly>
+                </div>
+        
+                <div class="form-row">
+                    <label for="birthdate">Birthday:</label>
+                    <input type="date" id="birthdate" readonly>
+                </div>
+        
+                <div class="form-row">
+                    <label for="gender">Gender:</label>
+                    <div class="gender-group">
+                        <input type="radio" name="gender" value="Male" id="male" disabled>
+                        <label for="male">Male</label>
+                        <input type="radio" name="gender" value="Female" id="female" disabled>
+                        <label for="female">Female</label>
+                    </div>
+                </div>
+        
+                <div class="form-row">
+                    <label for="registration_date">Card registration date:</label>
+                    <input type="date" id="registration_date" readonly>
+                </div>
+        
+                <div class="form-row">
+                    <label for="number_of_rooms">ID Room:</label>
+                    <input type="number" id="number_of_rooms" readonly>
+                </div>
+        
+                <div class="form-row">
+                    <label for="card_id">ID Card:</label>
+                    <input type="number" id="card_id" readonly>
+                </div>
+        
+                <div class="form-row">
+                    <label for="phone_number">Phone Number:</label>
+                    <input type="tel" id="phone_number" readonly>
+                </div>
+
+                <div class="form-row">
+                    <label for="uid">UID:</label>
+                    <input type="text" id="uid" readonly>
+                </div>
+                
+        
+                <button id="updateBtn">Update</button>
+                <button id="removeBtn">Remove</button>
+            </form>
+        </div>
+
+        <div class="user-table-container">
+            <h2>User list</h2>
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>ID card</th>
+                        <th>Name</th>
+                        <th>ID Rooms</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <!-- Các dòng người dùng sẽ được chèn qua JavaScript -->
+                </tbody>
+            </table>
+        </div>
+       <!-- Modal xác nhận xóa -->
+<div id="confirmDeleteModal" class="modal">
+    <div class="modal-content">
+        <p>Are you sure you want to delete?</p>
+        <button class="confirm-btn" id="confirmDeleteBtn">Confirm</button>
+        <button class="cancel-btn" id="cancelDeleteBtn">Cancel</button>
+    </div>
+</div>
+
+<!-- Modal thông báo xóa thành công -->
+<div id="successDeleteModal" class="modal">
+    <div class="modal-content">
+        <p>User deleted successfully!</p>
+        <button class="modal-ok-btn" id="successDeleteOkBtn">OK</button>
+    </div>
+</div>   
+    <script>
+       // Lấy dữ liệu người dùng và hiển thị vào bảng
+document.addEventListener("DOMContentLoaded", function() {
+    const selectedUserId = localStorage.getItem('selectedUserId');
+    if (selectedUserId) {
+        fetch(`/get_user_details/${selectedUserId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showUserInformation(data.user);
+                } else {
+                    console.log('User not found or invalid data'); // Ghi log vào console nếu cần
+                }
+            })
+            .catch(error => console.error('Error fetching user details:', error));
+    } else {
+        console.log('No user ID found in localStorage');
+    }
+});
+
+    </script>
+   <script>
+    // Lấy danh sách người dùng và thêm sự kiện click vào mỗi dòng
+    document.addEventListener("DOMContentLoaded", function() {
+        fetch('/get_users')  
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const userTableBody = document.getElementById('userTableBody');
+                    userTableBody.innerHTML = '';
+
+                    // Duyệt qua từng người dùng và tạo dòng mới trong bảng
+                    data.users.forEach(user => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${user.id_card}</td>
+                            <td>${user.name}</td>
+                            <td>${user.number_of_rooms}</td>
+                        `;
+                        
+                        // Thêm sự kiện click vào mỗi dòng trong bảng
+                        row.addEventListener('click', function() {
+                            fetch(`/get_user_details/${user.id_card}`)
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        showUserInformation(data.user);  // Hiển thị thông tin chi tiết người dùng
+                                    } else {
+                                        alert('User not found');
+                                    }
+                                })
+                                .catch(error => console.error('Error fetching user details:', error));
+                        });
+                        
+                        userTableBody.appendChild(row);
+                    });
+                } else {
+                    console.error('Could not load user data');
+                }
+            })
+            .catch(error => console.error('Error loading user data:', error));
+    });
+</script>
+<script>
+    // Hàm để hiển thị thông tin người dùng trong bảng thông tin
+    function showUserInformation(user) {
+    // Hiển thị thông tin người dùng
+    document.getElementById('username').value = user.name || '';
+    document.getElementById('birthdate').value = user.birthday || '';
+    document.getElementById('registration_date').value = user.registration_date || '';
+    document.getElementById('number_of_rooms').value = user.number_of_rooms || '';
+    document.getElementById('card_id').value = user.id_card || '';
+    document.getElementById('phone_number').value = user.phone_number || '';
+    document.getElementById('uid').value = user.uid || '';
+
+    // Xử lý hiển thị giới tính
+    if (user.gender === 'Male') {
+        document.getElementById('male').checked = true; // Chọn radio "Male"
+        document.getElementById('male').parentNode.style.color = 'green'; // Đổi màu chữ
+    } else if (user.gender === 'Female') {
+        document.getElementById('female').checked = true; // Chọn radio "Female"
+        document.getElementById('female').parentNode.style.color = 'green'; // Đổi màu chữ
+    }
+}
+
+
+    // Khi trang tải, lấy id_card từ localStorage và yêu cầu thông tin chi tiết người dùng
+    document.addEventListener("DOMContentLoaded", function() {
+        const selectedUserId = localStorage.getItem('selectedUserId');
+        if (selectedUserId) {
+            fetch(`/get_user_details/${selectedUserId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showUserInformation(data.user); // Hiển thị thông tin người dùng
+                    } else {
+                        console.error('User not found');
+                    }
+                })
+                .catch(error => console.error('Error fetching user details:', error));
+        } else {
+            console.log('No user ID found in localStorage');
+        }
+    });
+</script>
+<script>
+    document.getElementById("updateBtn").addEventListener("click", function(event) {
+        event.preventDefault();
+        const selectedUserId = document.getElementById("card_id").value;
+        if (selectedUserId) {
+            localStorage.setItem("selectedUserId", selectedUserId); // Lưu ID người dùng
+            window.location.href = "/update"; // Chuyển đến trang Update
+        } else {
+            alert("Vui lòng chọn người dùng trước khi cập nhật.");
+        }
+    });
+    document.getElementById("removeBtn").addEventListener("click", function (event) {
+    event.preventDefault();
+    const selectedUserId = document.getElementById("card_id").value;
+    if (selectedUserId) {
+        document.getElementById("confirmDeleteModal").style.display = "block";
+    } else {
+        alert("Vui lòng chọn người dùng trước khi xóa.");
+    }
+});
+
+document.getElementById("cancelDeleteBtn").addEventListener("click", function () {
+    document.getElementById("confirmDeleteModal").style.display = "none";
+});
+</script>
+<script>
+// Sự kiện cho nút "Remove" để hiển thị modal xác nhận xóa
+document.getElementById("removeBtn").addEventListener("click", function (event) {
+    event.preventDefault();
+    const selectedUserId = document.getElementById("card_id").value;
+    if (selectedUserId) {
+        document.getElementById("confirmDeleteModal").style.display = "block";
+    } else {
+        alert("Vui lòng chọn người dùng trước khi xóa.");
+    }
+});
+
+// Sự kiện cho nút "Cancel" để ẩn modal xác nhận
+document.getElementById("cancelDeleteBtn").addEventListener("click", function () {
+    document.getElementById("confirmDeleteModal").style.display = "none";
+});
+
+// Sự kiện cho nút "Confirm" trong modal để gửi yêu cầu xóa
+// Sự kiện cho nút "Confirm" trong modal để gửi yêu cầu xóa
+document.getElementById("confirmDeleteBtn").addEventListener("click", function () {
+    const selectedUserId = document.getElementById("card_id").value;
+
+    if (selectedUserId) {
+        fetch(`/delete_user/${selectedUserId}`, {
+            method: "DELETE",
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById("confirmDeleteModal").style.display = "none"; // Ẩn modal xác nhận
+                document.getElementById("successDeleteModal").style.display = "block"; // Hiển thị modal thành công
+
+                // Cập nhật danh sách người dùng sau khi xóa
+                updateUserTable();
+            } else {
+                alert("Failed to delete user. Please try again.");
+            }
+        })
+        .catch(error => console.error("Error deleting user:", error));
+    }
+});
+
+// Hàm cập nhật danh sách người dùng sau khi xóa
+function updateUserTable() {
+    fetch('/get_users')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const userTableBody = document.getElementById('userTableBody');
+                userTableBody.innerHTML = ''; // Xóa nội dung cũ
+
+                // Duyệt qua danh sách người dùng và hiển thị lại
+                data.users.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.id_card}</td>
+                        <td>${user.name}</td>
+                        <td>${user.number_of_rooms}</td>
+                    `;
+
+                    // Thêm sự kiện click cho mỗi dòng
+                    row.addEventListener('click', function () {
+                        fetch(`/get_user_details/${user.id_card}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    showUserInformation(data.user);
+                                } else {
+                                    alert('User not found.');
+                                }
+                            })
+                            .catch(error => console.error('Error fetching user details:', error));
+                    });
+
+                    userTableBody.appendChild(row);
+                });
+            } else {
+                console.error('Failed to fetch user list.');
+            }
+        })
+        .catch(error => console.error('Error updating user table:', error));
+}
+
+// Sự kiện khi nhấn "OK" trên modal xóa thành công
+document.getElementById("successDeleteOkBtn").addEventListener("click", function () {
+    document.getElementById("successDeleteModal").style.display = "none"; // Ẩn modal thành công
+    window.location.reload(); // Tải lại trang để cập nhật danh sách người dùng
+});
+
+</script>
+<script>
+   // Hàm hiển thị thông tin người dùng từ ID Card
+   function fetchAndDisplayUserByIdCard() {
+    const selectedUserId = localStorage.getItem('selectedUserId');
+
+    if (selectedUserId) {
+        // Gọi API lấy thông tin người dùng từ ID Card
+        fetch(`/get_user_details/${selectedUserId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showUserInformation(data.user); // Hiển thị thông tin người dùng
+                } else {
+                    console.error('User not found for ID Card');
+                }
+            })
+            .catch(error => console.error('Error fetching user by ID Card:', error));
+    } else {
+        console.log('No ID Card found in localStorage');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', fetchAndDisplayUserByIdCard);
+
+
+// Gọi hàm khi trang được tải
+document.addEventListener('DOMContentLoaded', fetchAndDisplayUserByUIDOrID);
+
+</script>
+<script>
+    // chuyển hướng nút detail
+    document.addEventListener("DOMContentLoaded", function() {
+    const selectedUserId = localStorage.getItem('selectedUserId');
+    if (selectedUserId) {
+        // Gọi API lấy chi tiết người dùng
+        fetch(`/get_user_details/${selectedUserId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showUserInformation(data.user);
+                } else {
+                    console.error('User not found');
+                }
+            })
+            .catch(error => console.error('Error fetching user details:', error));
+    } else {
+        console.log('No user selected');
+    }
+});
+
+</script>
+<script>
+    // Lấy các phần tử
+const logoutIcon = document.getElementById("logout-icon");
+const logoutDialog = document.getElementById("logout-dialog");
+const logoutConfirm = document.getElementById("logout-confirm");
+const logoutCancel = document.getElementById("logout-cancel");
+
+// Hiển thị hộp thoại khi nhấn vào biểu tượng logout
+logoutIcon.addEventListener("click", () => {
+    logoutDialog.style.display = "flex"; // Hiển thị hộp thoại
+});
+
+// Xử lý khi nhấn nút "OK"
+logoutConfirm.addEventListener("click", () => {
+    window.location.href = "/index.html"; // Chuyển hướng về trang index
+});
+
+// Xử lý khi nhấn nút "Cancel"
+logoutCancel.addEventListener("click", () => {
+    logoutDialog.style.display = "none"; // Ẩn hộp thoại
+});
+
+</script>
+</body>
+</html>

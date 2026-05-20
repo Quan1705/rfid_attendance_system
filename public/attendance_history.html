@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Attendance System - Attendance History</title>
+</head>
+<body class="attendance-history-page">
+    <div class="title-container">
+        <h1 class="title">ATTENDANCE SYSTEM</h1>
+    </div>
+    <!-- Biểu tượng Logout -->
+    <div class="logout-container">
+        <img src="/icons/logout-icon.png" alt="Logout" id="logout-icon">
+    </div>
+
+    <!-- Hộp thoại xác nhận Logout -->
+    <div class="logout-dialog" id="logout-dialog">
+        <div class="logout-dialog-content">
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-dialog-buttons">
+                <button id="logout-confirm" class="logout-ok">OK</button>
+                <button id="logout-cancel" class="logout-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="/attend">Attend</a></li>
+            <li><a href="/users">Users</a></li>
+            <li><a href="/manage_users">Manage Users</a></li>
+            <li><a href="/user_log">Users Log</a></li>
+            <li><a href="/attendance_history" class="active">Attendance His</a></li>
+            <li><a href="/room">Room</a></li>
+        </ul>
+    </nav>
+
+    <!-- Bố cục chính của trang Attendance History -->
+    <div class="attendance-history-container">
+        <!-- Bảng hiển thị thông tin giờ vào, giờ ra, ngày, và số lần ra vào của học sinh -->
+        <table class="attendance-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>UID</th>
+                    <th>ID Card</th>
+                    <th>Days</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Count</th>
+                </tr>
+            </thead>
+            <tbody id="attendance-tbody">
+                <!-- Dữ liệu sẽ được thêm vào đây từ API -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Fetch data from API and display it in the table
+async function fetchAttendanceHistory() {
+    try {
+        const response = await fetch('/api/attendance_history');
+        if (!response.ok) {
+            throw new Error('Failed to fetch attendance data');
+        }
+
+        const data = await response.json();
+        if (data.success) {
+            const tbody = document.querySelector('.attendance-table tbody');
+            tbody.innerHTML = ''; // Xóa nội dung cũ trong bảng
+
+            data.history.forEach((record) => {
+                const row = document.createElement('tr');
+
+                // Chỉnh sửa phần status để thay đổi màu sắc
+                const statusColor = record.status === 'in' ? 'green' : 'red'; // Xác định màu sắc
+
+                row.innerHTML = `
+                    <td>${record.name}</td>
+                    <td>${record.uid}</td>
+                    <td>${record.id_card}</td>
+                    <td>${record.day}</td>
+                    <td>${record.time}</td>
+                    <td style="color: ${statusColor}; font-weight: bold;">${record.status.toUpperCase()}</td> <!-- Đổi màu status -->
+                    <td>${record.count}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        } else {
+            alert('No attendance history found');
+        }
+    } catch (error) {
+        console.error(error);
+        alert('Failed to load attendance history');
+    }
+}
+
+// Gọi hàm khi trang được tải
+window.onload = fetchAttendanceHistory;
+    </script>
+    
+<script>
+    // Lấy các phần tử
+const logoutIcon = document.getElementById("logout-icon");
+const logoutDialog = document.getElementById("logout-dialog");
+const logoutConfirm = document.getElementById("logout-confirm");
+const logoutCancel = document.getElementById("logout-cancel");
+
+// Hiển thị hộp thoại khi nhấn vào biểu tượng logout
+logoutIcon.addEventListener("click", () => {
+    logoutDialog.style.display = "flex"; // Hiển thị hộp thoại
+});
+
+// Xử lý khi nhấn nút "OK"
+logoutConfirm.addEventListener("click", () => {
+    window.location.href = "/index.html"; // Chuyển hướng về trang index
+});
+
+// Xử lý khi nhấn nút "Cancel"
+logoutCancel.addEventListener("click", () => {
+    logoutDialog.style.display = "none"; // Ẩn hộp thoại
+});
+
+</script>
+        
+</body>
+</html>

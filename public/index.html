@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATTENDANCE SYSTEM</title>
+    <!-- Liên kết đến file CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="index-page">
+    <!-- Tiêu đề chính -->
+    <div class="title-container">
+        <h1 class="main-title">ATTENDANCE SYSTEM</h1>
+    </div>
+
+    <!-- Thanh điều hướng -->
+    <nav class="main-nav">
+        <!-- Nội dung điều hướng có thể thêm vào đây nếu cần -->
+    </nav>
+
+    <!-- Khung đăng nhập -->
+    <div class="login-container">
+        <h2>Log in</h2>
+        <!-- Thêm ID cho form -->
+        <form id="loginForm" action="http://192.168.1.13:8080/attend.html" method="post" onsubmit="return validateForm()">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Log in</button>
+        </form>
+        <div class="extra-links">
+            <a href="http://192.168.1.13:8080/create_account.html">Create account.</a>
+            <a href="http://192.168.1.13:8080/reset_password.html">Reset your password.</a>
+        </div>
+    </div>
+
+    <!-- Hộp thoại thông báo thành công -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('successModal')">&times;</span>
+            <p>Login successful!</p>
+            <button onclick="closeModal('successModal')" class="modal-ok-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- Hộp thoại thông báo thất bại -->
+    <div id="failureModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('failureModal')">&times;</span>
+            <p>Login failed!</p>
+            <button onclick="closeModal('failureModal')" class="modal-ok-btn">OK</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').onsubmit = function(event) {
+            event.preventDefault(); // Ngăn chặn form tự động gửi
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Gửi yêu cầu đăng nhập đến server
+            fetch('http://192.168.1.13:8080/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+            })
+            .then(response => response.json()) // Chuyển đổi phản hồi thành JSON
+            .then(data => {
+                if (data.success) {
+                    // Nếu đăng nhập thành công, hiển thị hộp thoại thành công
+                    const successModal = document.getElementById('successModal');
+                    successModal.style.display = "block"; // Hiển thị hộp thoại thành công
+
+                    // Chuyển hướng sau khi người dùng nhấn "OK"
+                    document.querySelector('#successModal .modal-ok-btn').onclick = function() {
+                        closeModal('successModal');
+                        window.location.href = 'http://192.168.1.13:8080/attend.html';
+                    };
+                } else {
+                    // Nếu đăng nhập thất bại, hiển thị hộp thoại thất bại
+                    const failureModal = document.getElementById('failureModal');
+                    failureModal.style.display = "block"; // Hiển thị hộp thoại thất bại
+
+                    // Sau khi người dùng nhấn "OK", cho phép nhập lại thông tin đăng nhập
+                    document.querySelector('#failureModal .modal-ok-btn').onclick = function() {
+                        closeModal('failureModal');
+                    };
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error); // Xử lý lỗi
+                alert('Something went wrong. Please try again.');
+            });
+        };
+
+        // Hàm để đóng hộp thoại
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = "none";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+    <title>Attendance System - Users Log</title>
+</head>
+<body class="users-log-page">
+    <!-- Tiêu đề chính với khung bao quanh -->
+    <div class="title-container">
+        <h1 class="title">ATTENDANCE SYSTEM</h1>
+    </div>
+    <!-- Biểu tượng Logout -->
+    <div class="logout-container">
+        <img src="/icons/logout-icon.png" alt="Logout" id="logout-icon">
+    </div>
+
+    <!-- Hộp thoại xác nhận Logout -->
+    <div class="logout-dialog" id="logout-dialog">
+        <div class="logout-dialog-content">
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-dialog-buttons">
+                <button id="logout-confirm" class="logout-ok">OK</button>
+                <button id="logout-cancel" class="logout-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Thanh điều hướng bên dưới dòng tiêu đề -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="/attend">Attend</a></li>
+            <li><a href="/users">Users</a></li>
+            <li><a href="/manage_users">Manage Users</a></li>
+            <li><a href="/user_log" class="active">Users Log</a></li>
+            <li><a href="/attendance_history">Attendance His</a></li>
+            <li><a href="/room">Room</a></li>
+        </ul>
+    </nav>
+
+    <div class="users-log-container">
+        <!-- Bên trái chứa bảng 1 và 2 -->
+        <div class="inforandstudent-panel">
+            <!-- Bảng 1: Thông tin học sinh -->
+            <div class="infor-box">
+                <h3>Information</h3>
+                <!-- Row 1: Name -->
+                <div class="infor-row">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" placeholder="Name" disabled>
+                </div>
+                <!-- Row 2: ID Card -->
+                <div class="infor-row">
+                    <label for="id-card">ID card:</label>
+                    <input type="text" id="id-card" placeholder="ID Card" disabled>
+                </div>
+                <!-- Row 3: UID -->
+                <div class="infor-row">
+                    <label for="uid">UID:</label>
+                    <input type="text" id="uid" placeholder="UID" disabled>
+                </div>
+                <!-- Button -->
+                <button id="detail-btn" onclick="goToDetail()">Detail</button>
+            </div>
+            
+    
+            <!-- Bảng 2: Danh sách học sinh -->
+            <div class="student-list">
+                <h3>Student List</h3>
+                <ul>
+                </ul>
+            </div>
+        </div>
+    
+        <!-- Bên phải chứa bảng 3 -->
+        <div class="attendancehis-panel">
+            <h3>Attendance History</h3>
+            <table class="attendance_log-table">
+                <thead>
+                    <tr>
+                        <th>Days</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Count</th>
+                    </tr>
+                </thead>
+                <tbody id="attendance-history">
+                    <!-- Nội dung bảng sẽ được điền qua JavaScript -->
+                </tbody>
+            </table>
+
+             <!-- Thêm nút và menu -->
+    <div class="button-container">
+        <button id="export-btn">Export file</button>
+        <div class="dropdown">
+    
+</div>     
+    
+</div>
+        </div>
+    </div>   
+ 
+    <script>
+        let selectedStudent = {};
+
+        function selectStudent(name, id, uid) {
+    document.getElementById("name").value = name;
+    document.getElementById("id-card").value = id;
+    document.getElementById("uid").value = uid;
+    selectedStudent = { name, id, uid };
+}
+
+function goToDetail() {
+    if (selectedStudent.id) {
+        // Lưu ID người dùng vào localStorage
+        localStorage.setItem('selectedUserId', selectedStudent.id);
+        // Chuyển đến trang manage_users
+        window.location.href = `/manage_users`;
+    }
+}
+    </script>
+    
+    
+    <script>
+
+        // Hàm để chọn học sinh và hiển thị thông tin lên bảng thông tin
+        function selectStudent(name, id) {
+            document.getElementById("name").value = name;
+            document.getElementById("id-card").value = id;
+
+            // Lấy dữ liệu lịch sử ra vào của học sinh được chọn và điền vào bảng
+            const history = attendanceData[name] || [];
+            const tableBody = document.getElementById("attendance-history");
+            tableBody.innerHTML = ''; // Xóa dữ liệu cũ trong bảng
+
+            history.forEach(record => {
+                const row = document.createElement("tr");
+                row.innerHTML = `<td>${record.day}</td><td>${record.timeIn}</td><td>${record.timeOut}</td><td>${record.count}</td>`;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Hàm để xem chi tiết (hiện tại không làm gì thêm, có thể tùy chỉnh thêm)
+        function viewDetail() {
+            alert("Detail of selected user will be shown here.");
+        }
+    </script>
+    <script>
+        // Nút Export file
+document.getElementById('export-btn').addEventListener('click', () => {
+    const table = document.querySelector('.attendance_log-table');
+    const wb = XLSX.utils.book_new();
+
+    // Lấy dữ liệu bảng hiện tại
+    const ws = XLSX.utils.table_to_sheet(table);
+    XLSX.utils.book_append_sheet(wb, ws, "AttendanceHistory");
+
+    // Lấy tên và id từ các input
+    const idCard = document.getElementById('id-card').value.trim() || "NoID";
+    const username = document.getElementById('name').value.trim() || "NoName";
+
+    // Lấy thời gian hiện tại
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = now.getFullYear();
+
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+
+    // Định dạng time theo yêu cầu: "1h30" hoặc "17h"
+    const timeStr = minutes === 0 ? `${hours}h` : `${hours}h${minutes}`;
+
+    // Đặt tên file: ID_card_Username_Time_dd-mm-yyyy.xlsx
+    const filename = `${idCard}_${username}_${timeStr}_${dd}-${mm}-${yyyy}.xlsx`;
+
+    XLSX.writeFile(wb, filename);
+});
+
+
+// Hàm cập nhật bảng Attendance History
+function updateAttendanceTable(data) {
+    const tableBody = document.getElementById("attendance-history");
+    tableBody.innerHTML = ''; // Xóa dữ liệu cũ
+
+    data.forEach(record => {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${record.day}</td><td>${record.timeIn}</td><td>${record.timeOut}</td><td>${record.count}</td>`;
+        tableBody.appendChild(row);
+    });
+}
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+    const dateButton = document.getElementById("specific-date-btn");
+
+    // Khởi tạo Flatpickr khi nhấn nút
+    dateButton.addEventListener("click", () => {
+        flatpickr(dateButton, {
+            enableTime: false,
+            dateFormat: "Y-m-d",
+            onChange: function(selectedDates) {
+                const specificDate = selectedDates[0].toISOString().split("T")[0];
+                if (specificDate) {
+                    loadFilteredAttendance({ timeframe: 'specific', date: specificDate });
+                }
+            }
+        }).open();
+    });
+});
+
+    </script>
+
+    <script>
+       document.addEventListener("DOMContentLoaded", () => {
+    fetch('/api/student_list')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const studentList = document.querySelector(".student-list ul");
+                studentList.innerHTML = ""; // Xóa nội dung cũ
+                data.students.forEach(student => {
+                    const li = document.createElement("li");
+                    li.textContent = `${student.name} - ${student.id}`;
+                    li.onclick = () => selectStudent(student.name, student.id, student.uid); // Truyền UID
+                    studentList.appendChild(li);
+                });
+            } else {
+                console.error("Failed to load student list");
+            }
+        })
+        .catch(err => console.error("Error fetching student list:", err));
+});
+
+
+function selectStudent(name, id, uid) {
+    document.getElementById("name").value = name;
+    document.getElementById("id-card").value = id;
+    document.getElementById("uid").value = uid; // Hiển thị UID
+    selectedStudent = { name, id, uid };
+
+    fetch(`/api/attendance_his/${id}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const tableBody = document.getElementById("attendance-history");
+                tableBody.innerHTML = ""; // Xóa dữ liệu cũ trong bảng
+
+                data.history.forEach(record => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+                        <td>${record.day}</td>
+                        <td>${record.time}</td>
+                        <td style="color: ${record.status === 'in' ? 'green' : 'red'}; font-weight: bold;">
+                            ${record.status.toUpperCase()}
+                        </td>
+                        <td>${record.count}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } else {
+                console.error("Failed to load attendance history");
+            }
+        })
+        .catch(err => console.error("Error fetching attendance history:", err));
+}
+    </script>
+    <script>
+        // Lấy các phần tử
+const logoutIcon = document.getElementById("logout-icon");
+const logoutDialog = document.getElementById("logout-dialog");
+const logoutConfirm = document.getElementById("logout-confirm");
+const logoutCancel = document.getElementById("logout-cancel");
+
+// Hiển thị hộp thoại khi nhấn vào biểu tượng logout
+logoutIcon.addEventListener("click", () => {
+    logoutDialog.style.display = "flex"; // Hiển thị hộp thoại
+});
+
+// Xử lý khi nhấn nút "OK"
+logoutConfirm.addEventListener("click", () => {
+    window.location.href = "/index.html"; // Chuyển hướng về trang index
+});
+
+// Xử lý khi nhấn nút "Cancel"
+logoutCancel.addEventListener("click", () => {
+    logoutDialog.style.display = "none"; // Ẩn hộp thoại
+});
+
+    </script>
+
+</body>
+</html>
